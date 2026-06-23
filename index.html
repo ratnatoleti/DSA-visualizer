@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Visualizer Pro — Learn Data Structures & Algorithms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+<!-- ===================== TOP NAV ===================== -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn" id="sidebarToggle" aria-label="Toggle navigation">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a href="#" class="brand" data-nav="home">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span class="brand-text">DSA Visualizer <em>Pro</em></span>
+    </a>
+  </div>
+  <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+  <div class="topbar-right">
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+      <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" style="display:none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a href="#" class="nav-link" data-nav="complexity">Complexity</a>
+    <a href="#" class="nav-link" data-nav="about">About</a>
+  </div>
+</header>
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-section">
+    <p class="sidebar-label">Explore</p>
+    <button class="sidebar-item" data-nav="home">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      Home
+    </button>
+    <button class="sidebar-item" data-nav="category" data-id="linear">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="4" height="9" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="6" width="4" height="14" stroke="currentColor" stroke-width="1.8"/><rect x="17" y="3" width="4" height="17" stroke="currentColor" stroke-width="1.8"/></svg>
+      Linear Structures
+    </button>
+    <button class="sidebar-item" data-nav="category" data-id="nonlinear">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="19" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="19" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 6.8 6.5 16.7M13.5 6.8l4 9.9" stroke="currentColor" stroke-width="1.8"/></svg>
+      Non-Linear Structures
+    </button>
+    <button class="sidebar-item" data-nav="category" data-id="algorithms">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Algorithms
+    </button>
+    <button class="sidebar-item" data-nav="complexity">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 17l6-6 4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Complexity Analyzer
+    </button>
+    <button class="sidebar-item" data-nav="about">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      About DSA
+    </button>
+  </div>
+  <div class="sidebar-tree" id="sidebarTree"></div>
+</aside>
+<div class="sidebar-scrim" id="sidebarScrim"></div>
+
+<!-- ===================== MAIN ===================== -->
+<main class="main" id="main">
+
+  <!-- ---------- HOME VIEW ---------- -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <canvas class="hero-canvas" id="heroCanvas"></canvas>
+      <div class="hero-content">
+        <span class="eyebrow">Interactive · Real-time · Python-flavored</span>
+        <h1>Learn Data Structures &amp; Algorithms<br>Through Interactive Visualizations</h1>
+        <p class="hero-sub">Master Python data structures and algorithms with real-time animations and execution tracking — every operation, traced live.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-nav="category" data-id="linear">Start Learning</button>
+          <button class="btn btn-ghost" id="exploreBtn">Explore Visualizations</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Choose a track</h2>
+      <p>Pick a category — we'll only show what's relevant, one step at a time.</p>
+    </div>
+
+    <div class="category-grid">
+      <button class="cat-card" data-nav="category" data-id="linear">
+        <div class="cat-icon cat-icon--cyan">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="4" height="9" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="6" width="4" height="14" stroke="currentColor" stroke-width="1.8"/><rect x="17" y="3" width="4" height="17" stroke="currentColor" stroke-width="1.8"/></svg>
+        </div>
+        <h3>Linear Data Structures</h3>
+        <p>Array, Linked List, Stack, Queue, Hash Table — sequences with a clear order.</p>
+        <span class="cat-count">5 structures</span>
+        <span class="cat-arrow">→</span>
+      </button>
+      <button class="cat-card" data-nav="category" data-id="nonlinear">
+        <div class="cat-icon cat-icon--violet">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="19" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="19" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 6.8 6.5 16.7M13.5 6.8l4 9.9" stroke="currentColor" stroke-width="1.8"/></svg>
+        </div>
+        <h3>Non-Linear Data Structures</h3>
+        <p>Trees, Heaps, Tries, Graphs — branching and connected relationships.</p>
+        <span class="cat-count">6 structures</span>
+        <span class="cat-arrow">→</span>
+      </button>
+      <button class="cat-card" data-nav="category" data-id="algorithms">
+        <div class="cat-icon cat-icon--amber">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Algorithms</h3>
+        <p>Sorting and searching — step-by-step, at the speed you choose.</p>
+        <span class="cat-count">8 algorithms</span>
+        <span class="cat-arrow">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ---------- CATEGORY VIEW (list of structures within a category) ---------- -->
+  <section class="view" id="view-category" hidden>
+    <div class="section-head">
+      <h2 id="categoryTitle">Category</h2>
+      <p id="categorySub"></p>
+    </div>
+    <div class="item-grid" id="categoryGrid"></div>
+  </section>
+
+  <!-- ---------- SUBTYPE VIEW (e.g. Queue -> Simple/Circular/Priority/Deque) ---------- -->
+  <section class="view" id="view-subtype" hidden>
+    <div class="section-head">
+      <h2 id="subtypeTitle">Subtype</h2>
+      <p id="subtypeSub"></p>
+    </div>
+    <div class="item-grid" id="subtypeGrid"></div>
+  </section>
+
+  <!-- ---------- VISUALIZER VIEW ---------- -->
+  <section class="view" id="view-visualizer" hidden>
+    <div class="viz-header">
+      <div>
+        <h2 id="vizTitle">Structure</h2>
+        <p id="vizDesc"></p>
+      </div>
+      <div class="viz-complexity" id="vizComplexity"></div>
+    </div>
+
+    <div class="viz-layout">
+      <div class="viz-controls" id="vizControls"></div>
+      <div class="viz-stage-wrap">
+        <div class="viz-stage" id="vizStage"></div>
+      </div>
+      <div class="viz-console">
+        <div class="console-bar">
+          <span class="console-dot dot-red"></span><span class="console-dot dot-amber"></span><span class="console-dot dot-green"></span>
+          <span class="console-title">execution_console.py</span>
+        </div>
+        <div class="console-body">
+          <div class="console-row">
+            <span class="console-label">Current Operation</span>
+            <code class="console-op" id="consoleOp">— idle —</code>
+          </div>
+          <div class="console-row">
+            <span class="console-label">Current State</span>
+            <code class="console-state" id="consoleState">[]</code>
+          </div>
+          <div class="console-row console-row--grow">
+            <span class="console-label">Operation History</span>
+            <div class="console-history" id="consoleHistory"></div>
+          </div>
+          <div class="console-foot">
+            <div><span class="console-label">Time</span><code id="consoleTime">O(1)</code></div>
+            <div><span class="console-label">Space</span><code id="consoleSpace">O(1)</code></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- COMPLEXITY ANALYZER VIEW ---------- -->
+  <section class="view" id="view-complexity" hidden>
+    <div class="section-head">
+      <h2>Complexity Analyzer</h2>
+      <p>Enter a value for N and compare how each complexity class actually grows.</p>
+    </div>
+    <div class="complexity-panel">
+      <div class="complexity-controls">
+        <label for="nInput">N = <span id="nValue">20</span></label>
+        <input type="range" id="nInput" min="1" max="100" value="20">
+        <div class="complexity-legend" id="complexityLegend"></div>
+      </div>
+      <div class="complexity-chart-wrap">
+        <svg id="complexityChart" viewBox="0 0 760 420" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="complexity-table-wrap">
+        <table class="complexity-table" id="complexityTable">
+          <thead><tr><th>Class</th><th>Notation</th><th>Operations at N</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- ABOUT VIEW ---------- -->
+  <section class="view" id="view-about" hidden>
+    <div class="section-head">
+      <h2>About DSA</h2>
+      <p>Why data structures and algorithms are worth your time.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>What is DSA?</h3>
+        <p>A data structure is a way of organizing information so it can be used efficiently. An algorithm is a precise sequence of steps for solving a problem. Together they're the vocabulary every program is written in — whether it's a database index, a maps app finding the shortest route, or a social feed ranking posts.</p>
+      </div>
+      <div class="about-card">
+        <h3>Why it matters</h3>
+        <p>The same task can run in milliseconds or minutes depending on the structure behind it. Picking a hash table instead of a list, or a binary search instead of a linear scan, is often the difference between software that scales and software that falls over under load.</p>
+      </div>
+      <div class="about-card">
+        <h3>DSA in interviews</h3>
+        <p>Technical interviews lean on DSA because it's a fast, language-agnostic way to see how someone reasons about tradeoffs — time versus space, simplicity versus performance — under a constraint, not just whether they know syntax.</p>
+      </div>
+      <div class="about-card">
+        <h3>Why visualize it</h3>
+        <p>Code describes <em>what</em> happens; a visualization shows <em>how</em>. Watching a pivot partition an array or a pointer rewire a linked list turns an abstract trace into something your memory can hold onto — which is exactly what this site is built around.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
